@@ -8,8 +8,6 @@ export type Dictionary = {
     footerLicense: string;
   };
   nav: {
-    science: string;
-    authors: string;
     myTests: string;
     teaching: string;
     content: string;
@@ -136,8 +134,6 @@ export const en: Dictionary = {
     footerLicense: "MIT license",
   },
   nav: {
-    science: "Science",
-    authors: "Authors",
     myTests: "My tests",
     teaching: "Teaching",
     content: "Content",
@@ -305,8 +301,6 @@ export const ru: Dictionary = {
     footerLicense: "лицензия MIT",
   },
   nav: {
-    science: "Science",
-    authors: "Авторам",
     myTests: "Мои тесты",
     teaching: "Преподавание",
     content: "Контент",
