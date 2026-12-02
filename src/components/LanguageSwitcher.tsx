@@ -7,8 +7,8 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const { locale, setLocale, pending, t } = useI18n();
 
   return (
-    <label className="flex items-center gap-1.5 text-xs text-[var(--muted)]">
-      {!compact && <span>{t.nav.language}</span>}
+    <label className="lang-switch">
+      {!compact && <span className="lang-switch__label">{t.nav.language}</span>}
       <select
         className="app-field"
         style={{ width: "auto", padding: "0.2rem 0.45rem", fontSize: "0.8rem" }}

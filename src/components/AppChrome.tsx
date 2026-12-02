@@ -129,12 +129,6 @@ function ShellHeader() {
         </Link>
         <nav className="app-header__nav">
           <LanguageSwitcher />
-          <Link href="/science" className={active("/science")}>
-            {t.nav.science}
-          </Link>
-          <Link href="/authors/items" className={active("/authors")}>
-            {t.nav.authors}
-          </Link>
           {user?.activeRole === "STUDENT" && (
             <Link href="/dashboard" className={active("/dashboard")}>
               {t.nav.myTests}
@@ -184,11 +178,9 @@ function ShellHeader() {
                   </select>
                 </label>
               )}
-              <span className="text-[var(--ink)]">
+              <span className="app-header__user">
                 {user.name}
-                <span className="ml-1 text-xs text-[var(--muted)]">
-                  {t.roles[user.activeRole]}
-                </span>
+                <span className="app-header__role">{t.roles[user.activeRole]}</span>
               </span>
               <button type="button" className="app-btn app-btn--link" onClick={logout}>
                 {t.nav.logOut}
