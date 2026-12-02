@@ -32,6 +32,8 @@ COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 COPY --from=builder --chown=node:node /app/public ./public
 COPY --from=builder --chown=node:node /app/prisma ./prisma
 COPY --from=builder --chown=node:node /app/scripts ./scripts
+# Next bundles bcryptjs into server chunks, so standalone node_modules omits it; scripts/create-admin.mjs needs it.
+COPY --from=builder --chown=node:node /app/node_modules/bcryptjs ./node_modules/bcryptjs
 
 USER node
 EXPOSE 3000
