@@ -1,0 +1,12 @@
+.git
+.next
+node_modules
+.env*
+!.env.example
+prisma/dev.db*
+docs
+examples
+*.md
+!README.md
+Dockerfile
+fly.toml

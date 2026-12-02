@@ -235,7 +235,8 @@ new schema. Take a Postgres backup first on production.
 |----------|------|
 | **VPS** (Ubuntu, Debian) | Follow steps above + systemd + Caddy/Nginx |
 | **Docker** | Build a Node image that runs `npm run db:deploy && npm start`; mount/pass env; external Postgres recommended |
-| **Railway / Render / Fly** | Set env vars in dashboard; use managed Postgres addon; start command `npm run db:deploy && npm start` |
+| **Fly.io** | See [FLY.md](FLY.md) (Dockerfile + `fly.toml`, Amsterdam, Managed Postgres) |
+| **Railway / Render** | Set env vars in dashboard; use managed Postgres addon; start command `npm run db:deploy && npm start` |
 | **Vercel** | Possible for the Next app; use external Postgres; set all env vars; run migrations in CI/release |
 
 ## 10. Troubleshooting
