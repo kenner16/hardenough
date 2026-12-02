@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useI18n } from "@/components/I18nProvider";
 
@@ -48,7 +49,34 @@ export function AppChrome({ children }: { children: ReactNode }) {
     <div className="app-shell">
       <ShellHeader />
       <main className={mainClass}>{children}</main>
+      <SiteFooter />
     </div>
+  );
+}
+
+function SiteFooter() {
+  const { t } = useI18n();
+  return (
+    <footer className="app-footer">
+      <div className="app-footer__inner">
+        <span className="app-footer__brand">
+          <BrandMark size={18} />
+          <strong>{t.brand.name}</strong>
+          <span>{t.brand.tagline}</span>
+        </span>
+        <p className="app-footer__credit">
+          {t.brand.footerBuiltOn}{" "}
+          <a
+            href="https://github.com/dorohovea-code/a_daptive"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            a_daptive
+          </a>{" "}
+          · {t.brand.footerLicense}
+        </p>
+      </div>
+    </footer>
   );
 }
 
@@ -95,7 +123,8 @@ function ShellHeader() {
     <header className="app-header">
       <div className="app-header__inner">
         <Link href="/" className="app-header__brand">
-          <span className="app-header__logo">HardEnough</span>
+          <BrandMark size={26} className="app-header__mark" />
+          <span className="app-header__logo">{t.brand.name}</span>
           <span className="app-header__tag">{t.brand.tagline}</span>
         </Link>
         <nav className="app-header__nav">

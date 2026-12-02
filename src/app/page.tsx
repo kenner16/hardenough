@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { BrandMark } from "@/components/BrandMark";
 import { useI18n } from "@/components/I18nProvider";
 
 type RoleKey = "STUDENT" | "TEACHER" | "METHODIST";
@@ -16,8 +17,9 @@ export default function Home() {
   return (
     <div className="landing">
       <section className="landing-hero">
+        <BrandMark size={72} className="landing-hero__mark" />
+        <h1 className="landing-hero__title">{t.brand.name}</h1>
         <p className="landing-hero__eyebrow">{t.home.eyebrow}</p>
-        <h1 className="landing-hero__title">HardEnough</h1>
         <p className="landing-hero__subtitle">{t.home.subtitle}</p>
         <ul className="landing-topics" aria-label={t.brand.tagline}>
           {t.home.topics.map((topic) => (

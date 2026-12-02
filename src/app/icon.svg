@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="HardEnough">
-  <rect width="32" height="32" rx="8" fill="#0f766e"/>
+  <rect width="32" height="32" rx="7" fill="#0f766e"/>
+  <path d="M5 24.5h22" stroke="#99f6e4" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
   <path
-    d="M5 24c4 0 5-14 11-14s7 14 11 14"
+    d="M5.5 24.5C11 24.5 11.5 8 16 8C20.5 8 21 24.5 26.5 24.5"
     fill="none"
     stroke="#ffffff"
-    stroke-width="2.6"
+    stroke-width="2.4"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <path d="M16 10v14" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.5 3"/>
+  <circle cx="20.9" cy="16.25" r="2.3" fill="#99f6e4" stroke="#0f766e" stroke-width="1.2"/>
 </svg>
