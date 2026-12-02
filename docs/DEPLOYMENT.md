@@ -116,14 +116,28 @@ npm install
 npm run db:deploy
 ```
 
-### Seed data (local / staging only)
+### Starter content (safe on production)
 
 ```bash
 npm run db:seed
 ```
 
-**Do not seed demo accounts on a public production database.** Create a real
-admin user through a controlled seed or SQL after first deploy.
+Idempotent: creates the statistics topic tree, one module, one test and the
+starter items from `prisma/seed-data/stats-items.v1.json` when missing. It never
+wipes tables and creates no users, so it is safe to re-run on production.
+
+### First admin
+
+Registration is student-invite-only, so create the first admin from a shell
+that has `DATABASE_URL`:
+
+```bash
+ADMIN_EMAIL=you@example.com npm run admin:create -- --generate   # prints a one-time password once
+# or: ADMIN_EMAIL=… ADMIN_PASSWORD='…' npm run admin:create
+```
+
+For an existing user the script only adds the ADMIN role; add `--reset-password`
+to also set a new password. Never commit passwords.
 
 ## 4. Build and run
 

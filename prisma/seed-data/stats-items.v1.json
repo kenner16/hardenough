@@ -1,0 +1,152 @@
+{
+  "format": "a_daptive.items",
+  "version": 1,
+  "items": [
+    {
+      "key": "stats-desc-mean-1",
+      "title": "Arithmetic mean",
+      "stem": "What is the mean of $2, 4, 6, 8, 10$?",
+      "answer": { "type": "numeric", "answer": 6, "tolerance": 0 },
+      "explanation": "Sum is $30$, divided by $5$ values gives $6$.",
+      "domainPath": "statistics/descriptive",
+      "difficulty": -1.5,
+      "tags": ["descriptive", "mean"]
+    },
+    {
+      "key": "stats-desc-median-1",
+      "title": "Median of an odd-sized sample",
+      "stem": "What is the median of $3, 7, 1, 9, 5$?",
+      "answer": { "type": "numeric", "answer": 5, "tolerance": 0 },
+      "explanation": "Sorted: $1, 3, 5, 7, 9$. The middle value is $5$.",
+      "domainPath": "statistics/descriptive",
+      "difficulty": -1.0,
+      "tags": ["descriptive", "median"]
+    },
+    {
+      "key": "stats-desc-outlier-1",
+      "title": "Robustness to an outlier",
+      "stem": "A sample is $10, 12, 13, 14, 100$. Which summary is **least** affected by the value $100$?",
+      "answer": {
+        "type": "mcq",
+        "options": ["Mean", "Median", "Range", "Standard deviation"],
+        "answer": "Median"
+      },
+      "explanation": "The median depends only on the ordering of values; the mean, range and standard deviation all use the extreme value directly.",
+      "domainPath": "statistics/descriptive",
+      "difficulty": -0.3,
+      "tags": ["descriptive", "outliers"]
+    },
+    {
+      "key": "stats-desc-variance-1",
+      "title": "Sample variance",
+      "stem": "Compute the **sample** variance (divide by $n-1$) of $2, 4, 6$.",
+      "answer": { "type": "numeric", "answer": 4, "tolerance": 0 },
+      "explanation": "Mean is $4$. Squared deviations: $4, 0, 4$ sum to $8$. Divide by $n-1=2$ to get $4$.",
+      "domainPath": "statistics/descriptive",
+      "difficulty": 0.6,
+      "tags": ["descriptive", "variance"]
+    },
+    {
+      "key": "stats-prob-die-1",
+      "title": "Fair die, even outcome",
+      "stem": "A fair six-sided die is rolled once. What is the probability of an even number?",
+      "answer": {
+        "type": "mcq",
+        "options": ["1/6", "1/3", "1/2", "2/3"],
+        "answer": "1/2"
+      },
+      "explanation": "Three of six equally likely outcomes ($2, 4, 6$) are even.",
+      "domainPath": "statistics/probability",
+      "difficulty": -1.3,
+      "tags": ["probability", "basics"]
+    },
+    {
+      "key": "stats-prob-independent-1",
+      "title": "Independent events",
+      "stem": "Events $A$ and $B$ are independent with $P(A)=0.3$ and $P(B)=0.4$. What is $P(A \\cap B)$?",
+      "answer": { "type": "numeric", "answer": 0.12, "tolerance": 0.001 },
+      "explanation": "For independent events, $P(A \\cap B)=P(A)P(B)=0.3 \\times 0.4=0.12$.",
+      "domainPath": "statistics/probability",
+      "difficulty": -0.4,
+      "tags": ["probability", "independence"]
+    },
+    {
+      "key": "stats-prob-draw-1",
+      "title": "Two draws without replacement",
+      "stem": "A bag holds $3$ red and $2$ blue balls. Two balls are drawn without replacement. What is the probability that **both** are red? (Decimal, e.g. `0.25`.)",
+      "answer": { "type": "numeric", "answer": 0.3, "tolerance": 0.001 },
+      "explanation": "$\\frac{3}{5} \\cdot \\frac{2}{4} = \\frac{6}{20} = 0.3$.",
+      "domainPath": "statistics/probability",
+      "difficulty": 0.3,
+      "tags": ["probability", "conditional"]
+    },
+    {
+      "key": "stats-prob-bayes-1",
+      "title": "Positive test, rare condition",
+      "stem": "A condition affects $1\\%$ of a population. A test detects it with probability $0.90$ (sensitivity) and gives a false positive for $9\\%$ of people without it. Given a positive result, what is the probability the person has the condition? (Decimal, about two places.)",
+      "answer": { "type": "numeric", "answer": 0.09, "tolerance": 0.01 },
+      "explanation": "$P(D\\mid +)=\\frac{0.01 \\cdot 0.90}{0.01 \\cdot 0.90 + 0.99 \\cdot 0.09} \\approx 0.092$. The condition is rare, so most positives are false positives.",
+      "domainPath": "statistics/probability",
+      "difficulty": 1.3,
+      "tags": ["probability", "bayes"]
+    },
+    {
+      "key": "stats-inf-type1-1",
+      "title": "Type I error",
+      "stem": "Rejecting a null hypothesis that is actually true is called:",
+      "answer": {
+        "type": "mcq",
+        "options": [
+          "A Type I error",
+          "A Type II error",
+          "Statistical power",
+          "A confidence level"
+        ],
+        "answer": "A Type I error"
+      },
+      "explanation": "A false rejection of a true $H_0$ is a Type I error; its probability is the significance level $\\alpha$.",
+      "domainPath": "statistics/inference",
+      "difficulty": -0.8,
+      "tags": ["inference", "errors"]
+    },
+    {
+      "key": "stats-inf-margin-1",
+      "title": "Margin of error",
+      "stem": "A sample mean has standard error $2$. Using $z = 1.96$, what is the margin of error of the approximate $95\\%$ confidence interval?",
+      "answer": { "type": "numeric", "answer": 3.92, "tolerance": 0.01 },
+      "explanation": "Margin of error $= z \\cdot SE = 1.96 \\times 2 = 3.92$.",
+      "domainPath": "statistics/inference",
+      "difficulty": -0.2,
+      "tags": ["inference", "confidence-interval"]
+    },
+    {
+      "key": "stats-inf-pvalue-1",
+      "title": "Interpreting a p-value",
+      "stem": "A test returns $p = 0.03$. Which statement is a correct interpretation?",
+      "answer": {
+        "type": "mcq",
+        "options": [
+          "If the null hypothesis were true, results at least this extreme would occur about 3% of the time",
+          "There is a 3% probability that the null hypothesis is true",
+          "There is a 97% probability that the alternative hypothesis is true",
+          "The effect explains 3% of the variation in the outcome"
+        ],
+        "answer": "If the null hypothesis were true, results at least this extreme would occur about 3% of the time"
+      },
+      "explanation": "A p-value is computed assuming $H_0$ is true; it is not the probability that $H_0$ is true.",
+      "domainPath": "statistics/inference",
+      "difficulty": 0.5,
+      "tags": ["inference", "p-value"]
+    },
+    {
+      "key": "stats-inf-se-1",
+      "title": "Sample size and standard error",
+      "stem": "Other things equal, the sample size is multiplied by $4$. By what factor does the standard error of the mean change? (Decimal.)",
+      "answer": { "type": "numeric", "answer": 0.5, "tolerance": 0 },
+      "explanation": "$SE = \\sigma/\\sqrt{n}$, so quadrupling $n$ halves the standard error.",
+      "domainPath": "statistics/inference",
+      "difficulty": 0.9,
+      "tags": ["inference", "standard-error"]
+    }
+  ]
+}

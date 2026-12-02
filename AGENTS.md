@@ -30,7 +30,9 @@ optional Resend email, en/ru i18n.
    is optional via `npm run db:use-sqlite` + `prisma/schema.sqlite.prisma` —
    keep both schemas in sync when changing models; never recommend SQLite for prod.
 3. **Never commit secrets.** Use `.env.example`; keep `.env` local.
-4. **Do not seed demo users on production guidance** without a clear warning.
+4. **Never seed demo users on production.** This product has no demo accounts;
+   `npm run db:seed` is non-destructive content only, and the first admin comes
+   from `npm run admin:create` (no passwords in git).
 5. **i18n:** user-facing strings go in both `en` and `ru` in
    `src/lib/i18n/dictionaries.ts`.
 6. **Security-sensitive paths** (`src/lib/auth.ts`, auth/invite APIs, middleware,
@@ -56,7 +58,7 @@ Player (no main nav): `/attempt/[id]`, `/demo/[token]`
 
 | Task | Do this |
 |------|---------|
-| Local run | `cp .env.example .env` → `npm run db:up` → `db:deploy` → `db:seed` → `dev` |
+| Local run | `cp .env.example .env` → `npm run db:up` → `db:deploy` → `db:seed` → `admin:create -- --generate` → `dev` |
 | Schema change | Edit `prisma/schema.prisma` → `npx prisma migrate dev --name …` → commit SQL |
 | New algorithm | Implement + register in `src/lib/algorithms.ts`; keep attempts API stable |
 | New system email | Add template in `src/lib/email/`; send via `src/lib/email/index.ts` |

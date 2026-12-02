@@ -49,7 +49,7 @@ a_daptive is a **website where students practise math items, and the difficulty 
 | **Database** | Organised long-term storage made of tables (like data frames that persist). Here: **SQLite**, a single file `prisma/dev.db`. |
 | **Prisma** | The translator between TypeScript code and the database. You describe tables once in `schema.prisma`; Prisma creates them and gives code a safe way to read/write. Roughly `dbplyr` + a schema file. |
 | **Migration** | A recorded change to the database structure ("add table Users"). Stored in `prisma/migrations/` so any copy of the app can rebuild the same tables. |
-| **Seed** | A script that fills an empty database with demo data (`prisma/seed.ts`: 3 subdomains, 26 items, 4 demo users). |
+| **Seed** | A script that adds starter statistics content (`scripts/seed-stats.mjs`: topic tree, one test, 12 items). No users. |
 | **Next.js** | A popular framework for building websites in TypeScript/React. Gives the folder conventions: a folder in `src/app/` = a page; a `route.ts` in `src/app/api/` = an API endpoint. |
 | **React** | The library used to build interactive pages out of reusable pieces ("components"). |
 | **TypeScript** | JavaScript with types — the editor warns you if you mix up a number and a string. |
@@ -68,7 +68,7 @@ a_daptive/
 ├── prisma/
 │   ├── schema.prisma      ← THE data model: all tables and their fields
 │   ├── migrations/        ← history of database structure changes
-│   └── seed.ts            ← demo courses, items, users
+│   └── seed-data/         ← starter item packs (a_daptive.items v1)
 ├── src/
 │   ├── app/               ← pages (one folder = one URL)
 │   │   ├── page.tsx           /            home page
@@ -166,14 +166,14 @@ In the VSCode terminal, inside `a_daptive/`:
 echo DATABASE_URL="file:./dev.db" > .env   # 1. tell Prisma where the database file is
 npm install                                 # 2. download packages (once)
 npx prisma migrate dev                      # 3. create the database tables
-npm run db:seed                             # 4. fill with demo data
+npm run db:seed                             # 4. add starter statistics content
 npm run dev                                 # 5. start the server
 ```
 
-Then open http://localhost:3000. Demo logins (from `README.md` / `seed.ts`): admin `admin@example.com` / `admin123`; students `anna@` / `boris@` / `kira@example.com` / `student123`.
+Then open http://localhost:3000. Create an admin with `npm run admin:create` (see `README.md`); there are no demo logins.
 
 - Stop the server: `Ctrl + C` in the terminal.
-- Reset to fresh demo data: `npm run db:reset`.
+- Reset the local database: `npm run db:reset`.
 - Note (2026-09-25): `npm install` blocked 5 packages' setup scripts; they had to be approved with `npm approve-scripts @prisma/client @prisma/engines esbuild prisma unrs-resolver` followed by `npm rebuild`.
 
 ---
@@ -203,7 +203,7 @@ Then open http://localhost:3000. Demo logins (from `README.md` / `seed.ts`): adm
 | change the IRT model / K values / selection rule | `src/lib/elo-rasch.ts` |
 | change what happens around an answer (logging, mastery rule) | `src/lib/adaptive.ts` |
 | add a field to items or students | `prisma/schema.prisma`, then `npx prisma migrate dev` |
-| add demo items | `prisma/seed.ts`, then `npm run db:seed` |
+| add starter items | `prisma/seed-data/*.json`, then `npm run db:seed` |
 | change who may access what | `src/middleware.ts` |
 | change how an item looks | `src/components/ItemContent.tsx` |
 | change the practice screen | `src/app/practice/page.tsx` |

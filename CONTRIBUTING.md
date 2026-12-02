@@ -41,7 +41,7 @@ npm run dev
 `npm run db:up` wasn’t used. See [README](README.md) and `.env.example`.
 
 App: http://localhost:3000  
-Demo logins are listed in the [README](README.md).
+Create a local admin with `npm run admin:create` (see the [README](README.md)); there are no demo logins.
 
 ## Workflow
 

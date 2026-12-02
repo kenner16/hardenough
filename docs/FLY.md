@@ -80,12 +80,19 @@ Notes:
 - The build uses `next build --webpack` because Turbopack failed on
   `next/font/google` in some build environments; switch back when verified.
 
-## Do not seed production
+## Starter content and first admin
 
-`npm run db:seed` **wipes all tables** and creates demo users. Never run it
-against the Fly database. The first admin needs a dedicated bootstrap step
-(planned: `scripts/create-admin.ts`); registration is student-invite-only.
-Do not use `fly mpg connect` to paste demo data.
+The image ships `scripts/` and `prisma/seed-data/`. Both scripts are plain Node
+(no tsx needed) and safe on production: `seed-stats.mjs` never deletes data and
+creates no users; `create-admin.mjs` only adds a user/role.
+
+```bash
+fly ssh console -a hardenough -C "node scripts/seed-stats.mjs"
+fly ssh console -a hardenough -C "sh -c 'ADMIN_EMAIL=you@example.com node scripts/create-admin.mjs --generate'"
+```
+
+The second command prints a one-time password once; store it and change it after
+first login. Do not run the old demo seed or paste demo data via `fly mpg connect`.
 
 ## Troubleshooting
 
