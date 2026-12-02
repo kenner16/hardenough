@@ -67,7 +67,7 @@ export async function sendWelcomeEmail(input: {
   const appUrl = getAppUrl();
   return sendEmail({
     to: input.to,
-    subject: "Welcome to a_daptive",
+    subject: "Welcome to HardEnough",
     html: welcomeEmailHtml({ name: input.name, appUrl }),
     text: welcomeEmailText({ name: input.name, appUrl }),
     idempotencyKey: `welcome-user/${input.userId}`,
@@ -84,7 +84,7 @@ export async function sendInviteEmail(input: {
   const registerUrl = `${appUrl}/register?invite=${encodeURIComponent(input.token)}`;
   return sendEmail({
     to: input.to,
-    subject: `Join ${input.groupName} on a_daptive`,
+    subject: `Join ${input.groupName} on HardEnough`,
     html: inviteEmailHtml({
       groupName: input.groupName,
       registerUrl,

@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="a_daptive">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="HardEnough">
   <rect width="32" height="32" rx="8" fill="#0f766e"/>
   <path
-    d="M7 23h5v-5h5V13h5V9"
+    d="M5 24c4 0 5-14 11-14s7 14 11 14"
     fill="none"
     stroke="#ffffff"
     stroke-width="2.6"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <circle cx="24" cy="9" r="1.7" fill="#ffffff"/>
+  <path d="M16 10v14" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.5 3"/>
 </svg>

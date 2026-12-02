@@ -49,6 +49,6 @@ export function isEmailConfigured(): boolean {
 
 export function getEmailFrom(): string {
   return (
-    process.env.EMAIL_FROM?.trim() || "a_daptive <onboarding@resend.dev>"
+    process.env.EMAIL_FROM?.trim() || "HardEnough <onboarding@resend.dev>"
   );
 }

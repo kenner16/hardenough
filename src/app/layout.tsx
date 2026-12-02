@@ -24,9 +24,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "a_daptive — learning platform",
+  title: "HardEnough — statistical skills assessment",
   description:
-    "Adaptive learning: courses, groups, and items matched to each student",
+    "Adaptive assessment of statistical skills: probability, inference, regression, and data interpretation",
 };
 
 export default async function RootLayout({
