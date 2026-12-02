@@ -2,7 +2,10 @@ import type { Locale } from "@/lib/i18n/config";
 
 export type Dictionary = {
   brand: {
+    name: string;
     tagline: string;
+    footerBuiltOn: string;
+    footerLicense: string;
   };
   nav: {
     science: string;
@@ -126,7 +129,12 @@ export type Dictionary = {
 };
 
 export const en: Dictionary = {
-  brand: { tagline: "Statistical skills assessment" },
+  brand: {
+    name: "HardEnough",
+    tagline: "Statistical skills assessment",
+    footerBuiltOn: "Built on the open-source",
+    footerLicense: "MIT license",
+  },
   nav: {
     science: "Science",
     authors: "Authors",
@@ -290,7 +298,12 @@ export const en: Dictionary = {
 };
 
 export const ru: Dictionary = {
-  brand: { tagline: "Оценка статистических навыков" },
+  brand: {
+    name: "HardEnough",
+    tagline: "Оценка статистических навыков",
+    footerBuiltOn: "Построено на открытом проекте",
+    footerLicense: "лицензия MIT",
+  },
   nav: {
     science: "Science",
     authors: "Авторам",
