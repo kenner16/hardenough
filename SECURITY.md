@@ -33,7 +33,7 @@ We aim to acknowledge reports within a few business days.
 ## Deployment reminders
 
 - Never commit `.env` or real secrets
-- Do not run `npm run db:seed` on a public production database
+- Never create demo/default-password accounts on production; use `npm run admin:create` for the first admin
 - Use HTTPS termination (reverse proxy or platform TLS)
 - Keep PostgreSQL and Node.js updated
 - Restrict database network access to the app only

@@ -58,16 +58,18 @@ Switch back later with `npm run db:use-postgres` (then `db:up` → `db:generate`
 
 Open [http://localhost:3000](http://localhost:3000).
 
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | `admin@example.com` | `admin123` |
-| Methodologist | `methodist@example.com` | `method123` |
-| Teacher (+ Methodologist) | `teacher@example.com` | `teach123` |
-| Student | `anna@example.com` | `student123` |
+`npm run db:seed` loads a small statistics topic tree, one module and a short
+adaptive test ("Statistics quick check", 12 starter items). It is idempotent,
+never deletes data and creates **no user accounts**. Create your admin with:
 
-Student invite (seed): `/register?invite=invite-10a`
+```bash
+ADMIN_EMAIL=you@example.com npm run admin:create -- --generate
+```
 
-> Demo seed accounts are for local/staging only — never seed them on a public production database.
+The generated one-time password is printed once; change it after first login.
+Alternatively set `ADMIN_PASSWORD` (12+ chars) in the environment instead of `--generate`.
+Teachers, methodologists and students are then created from the admin and
+invite flows in the app.
 
 ## Deploy on a real server
 

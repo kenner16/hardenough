@@ -14,12 +14,13 @@
     "db:migrate": "prisma migrate dev --schema prisma/schema.prisma",
     "db:deploy": "node scripts/db-provider.mjs migrate",
     "db:push": "node scripts/db-provider.mjs push",
-    "db:seed": "tsx prisma/seed.ts",
+    "db:seed": "node scripts/seed-stats.mjs",
+    "admin:create": "node scripts/create-admin.mjs",
     "db:reset": "prisma migrate reset --force --schema prisma/schema.prisma",
     "db:generate": "node scripts/db-provider.mjs generate"
   },
   "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "seed": "node scripts/seed-stats.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

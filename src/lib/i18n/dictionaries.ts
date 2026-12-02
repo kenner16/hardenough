@@ -51,7 +51,6 @@ export type Dictionary = {
     password: string;
     signingIn: string;
     logIn: string;
-    demoAccounts: string;
     noAccount: string;
     signUpLink: string;
     signUpTitle: string;
@@ -216,11 +215,10 @@ export const en: Dictionary = {
     password: "Password",
     signingIn: "Signing in…",
     logIn: "Log in",
-    demoAccounts: "Demo accounts",
     noAccount: "No account?",
     signUpLink: "Sign up with invite",
     signUpTitle: "Sign up",
-    signUpLead: "Students join via a group invite token (required). Seed demo token:",
+    signUpLead: "Students join via a group invite token (required). Ask your teacher for the link or token.",
     name: "Name",
     inviteToken: "Invite token",
     creating: "Creating…",
@@ -381,11 +379,10 @@ export const ru: Dictionary = {
     password: "Пароль",
     signingIn: "Вход…",
     logIn: "Войти",
-    demoAccounts: "Демо-аккаунты",
     noAccount: "Нет аккаунта?",
     signUpLink: "Регистрация по инвайту",
     signUpTitle: "Регистрация",
-    signUpLead: "Студенты входят по инвайт-токену группы. Демо-токен сида:",
+    signUpLead: "Студенты входят по инвайт-токену группы. Попросите ссылку или токен у преподавателя.",
     name: "Имя",
     inviteToken: "Инвайт-токен",
     creating: "Создание…",

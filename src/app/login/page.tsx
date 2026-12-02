@@ -5,33 +5,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
 
-const DEMOS = [
-  { roleKey: "ADMIN" as const, email: "admin@example.com", password: "admin123" },
-  {
-    roleKey: "METHODIST" as const,
-    email: "methodist@example.com",
-    password: "method123",
-  },
-  {
-    roleKey: "TEACHER" as const,
-    email: "teacher@example.com",
-    password: "teach123",
-    note: "+ Methodologist",
-  },
-  {
-    roleKey: "STUDENT" as const,
-    email: "anna@example.com",
-    password: "student123",
-  },
-];
-
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next");
   const { t, setLocale } = useI18n();
-  const [email, setEmail] = useState("anna@example.com");
-  const [password, setPassword] = useState("student123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -60,7 +40,7 @@ function LoginForm() {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-4xl gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+    <div className="mx-auto w-full max-w-md">
       <div>
         <h1
           className="text-3xl tracking-tight sm:text-4xl"
@@ -105,42 +85,13 @@ function LoginForm() {
             {busy ? t.auth.signingIn : t.auth.logIn}
           </button>
         </form>
-      </div>
-      <aside className="border border-[var(--line)] bg-[var(--surface)] px-5 py-5">
-        <h2
-          className="text-lg"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          {t.auth.demoAccounts}
-        </h2>
-        <ul className="mt-4 flex flex-col gap-2">
-          {DEMOS.map((d) => (
-            <li key={d.email}>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail(d.email);
-                  setPassword(d.password);
-                }}
-                className="w-full border border-[var(--line)] px-3 py-2.5 text-left hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
-              >
-                <span className="block text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
-                  {t.roles[d.roleKey]}
-                  {"note" in d && d.note ? ` ${d.note}` : ""}
-                </span>
-                <span className="mt-0.5 block font-mono text-sm">{d.email}</span>
-                <span className="text-xs text-[var(--muted)]">{d.password}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-xs text-[var(--muted)]">
+        <p className="mt-6 text-sm text-[var(--muted)]">
           {t.auth.noAccount}{" "}
           <Link href="/register" className="text-[var(--accent)] hover:underline">
             {t.auth.signUpLink}
           </Link>
         </p>
-      </aside>
+      </div>
     </div>
   );
 }

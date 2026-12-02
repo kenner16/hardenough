@@ -13,7 +13,7 @@ function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [inviteToken, setInviteToken] = useState(
-    searchParams.get("invite") ?? "invite-10a",
+    searchParams.get("invite") ?? "",
   );
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -48,8 +48,7 @@ function RegisterForm() {
         {t.auth.signUpTitle}
       </h1>
       <p className="mt-3 text-[var(--muted)]">
-        {t.auth.signUpLead}{" "}
-        <code className="font-mono text-[var(--ink)]">invite-10a</code>
+        {t.auth.signUpLead}
       </p>
       <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-4">
         <label className="flex flex-col gap-1.5 text-sm">
