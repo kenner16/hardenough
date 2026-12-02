@@ -24,7 +24,9 @@ export type Dictionary = {
     STUDENT: string;
   };
   home: {
+    eyebrow: string;
     subtitle: string;
+    topics: string[];
     chooseRole: string;
     signUp: string;
     logIn: string;
@@ -125,7 +127,7 @@ export type Dictionary = {
 };
 
 export const en: Dictionary = {
-  brand: { tagline: "Learning platform" },
+  brand: { tagline: "Statistical skills assessment" },
   nav: {
     science: "Science",
     authors: "Authors",
@@ -146,27 +148,37 @@ export const en: Dictionary = {
     STUDENT: "Student",
   },
   home: {
-    subtitle: "Adaptive learning for courses, groups, and measured progress.",
+    eyebrow: "Adaptive assessment",
+    subtitle:
+      "Measure statistical skills with tests that adapt to each respondent: fewer items, a sharper ability estimate.",
+    topics: [
+      "Descriptive statistics",
+      "Probability",
+      "Distributions",
+      "Inference",
+      "Regression",
+      "Data interpretation",
+    ],
     chooseRole: "Choose a role",
     signUp: "Sign up",
     logIn: "Log in",
-    scienceHint: "How the adaptation model works —",
+    scienceHint: "How ability is estimated and items are selected —",
     scienceLink: "Science",
     roleFeatures: {
       STUDENT: {
-        blurb: "Take assigned tests that adjust to your level as you answer.",
+        blurb: "Take assigned statistics assessments that adjust to your level as you answer.",
         features: [
-          "Items matched to your current ability estimate",
-          "Personal pace within a course or single test",
+          "Items matched to your current statistical ability estimate",
+          "Personal pace within a module or single assessment",
           "Clear feedback after each response",
           "LaTeX-like formulas and graphs in the item player",
           "Continue unfinished attempts from My tests",
         ],
       },
       TEACHER: {
-        blurb: "Assign work to groups and keep class structure tidy.",
+        blurb: "Assign statistics assessments to cohorts and keep group structure tidy.",
         features: [
-          "Assign a course or a single test to a group",
+          "Assign a module or a single assessment to a group",
           "Create subgroups for classes and cohorts",
           "Share invite links for student registration",
           "Run algorithm demos in the sandbox",
@@ -174,13 +186,13 @@ export const en: Dictionary = {
         ],
       },
       METHODIST: {
-        blurb: "Build the content bank: domains, items, tests, and courses.",
+        blurb: "Build the statistics item bank: topics, items, tests, and modules.",
         features: [
-          "Maintain the domain topic tree",
+          "Maintain the statistics topic tree",
           "Author items with answer specs and live preview",
           "Assemble adaptive tests with a chosen algorithm",
           "Copy tests to try alternate algorithms",
-          "Group tests into courses for teachers",
+          "Group tests into modules for teachers",
         ],
         guideLabel: "Item author guide — formats, types, and settings",
         guideHref: "/authors/items",
@@ -280,7 +292,7 @@ export const en: Dictionary = {
 };
 
 export const ru: Dictionary = {
-  brand: { tagline: "Учебная платформа" },
+  brand: { tagline: "Оценка статистических навыков" },
   nav: {
     science: "Science",
     authors: "Авторам",
@@ -301,27 +313,37 @@ export const ru: Dictionary = {
     STUDENT: "Студент",
   },
   home: {
-    subtitle: "Адаптивное обучение для курсов, групп и измеримого прогресса.",
+    eyebrow: "Адаптивное оценивание",
+    subtitle:
+      "Измеряйте статистические навыки тестами, которые подстраиваются под каждого: меньше заданий, точнее оценка уровня.",
+    topics: [
+      "Описательная статистика",
+      "Теория вероятностей",
+      "Распределения",
+      "Статистический вывод",
+      "Регрессия",
+      "Интерпретация данных",
+    ],
     chooseRole: "Выберите роль",
     signUp: "Зарегистрироваться",
     logIn: "Войти",
-    scienceHint: "Как устроена модель адаптации —",
+    scienceHint: "Как оценивается уровень и подбираются задания —",
     scienceLink: "Science",
     roleFeatures: {
       STUDENT: {
-        blurb: "Проходите назначенные тесты, которые подстраиваются под ваш уровень.",
+        blurb: "Проходите назначенные тесты по статистике, которые подстраиваются под ваш уровень.",
         features: [
-          "Задания под текущую оценку способности",
-          "Свой темп внутри курса или отдельного теста",
+          "Задания под текущую оценку статистической подготовки",
+          "Свой темп внутри модуля или отдельного теста",
           "Понятная обратная связь после каждого ответа",
           "Формулы в LaTeX-подобном синтаксисе и графики в плеере",
           "Продолжение незавершённых попыток в «Мои тесты»",
         ],
       },
       TEACHER: {
-        blurb: "Назначайте работу группам и держите структуру классов в порядке.",
+        blurb: "Назначайте тесты по статистике группам и держите структуру потоков в порядке.",
         features: [
-          "Назначение курса или отдельного теста группе",
+          "Назначение модуля или отдельного теста группе",
           "Подгруппы для классов и потоков",
           "Инвайт-ссылки для регистрации студентов",
           "Песочница для демо алгоритма",
@@ -329,13 +351,13 @@ export const ru: Dictionary = {
         ],
       },
       METHODIST: {
-        blurb: "Собирайте банк контента: домены, задания, тесты и курсы.",
+        blurb: "Собирайте банк заданий по статистике: темы, задания, тесты и модули.",
         features: [
-          "Дерево доменов и тем",
+          "Дерево тем статистики",
           "Создание заданий со спецификацией ответа и превью",
           "Сборка адаптивных тестов с выбранным алгоритмом",
           "Копирование тестов под другие алгоритмы",
-          "Объединение тестов в курсы для преподавателей",
+          "Объединение тестов в модули для преподавателей",
         ],
         guideLabel: "Гид автора заданий — формат, типы и настройки",
         guideHref: "/authors/items",

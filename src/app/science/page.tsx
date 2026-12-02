@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Science — adaptation model · a_daptive",
+  title: "Science — adaptation model · HardEnough",
   description:
     "Elo rating applied to a unidimensional Rasch (1PL) model within course subdomains",
 };

@@ -16,8 +16,14 @@ export default function Home() {
   return (
     <div className="landing">
       <section className="landing-hero">
-        <h1 className="landing-hero__title">a_daptive</h1>
+        <p className="landing-hero__eyebrow">{t.home.eyebrow}</p>
+        <h1 className="landing-hero__title">HardEnough</h1>
         <p className="landing-hero__subtitle">{t.home.subtitle}</p>
+        <ul className="landing-topics" aria-label={t.brand.tagline}>
+          {t.home.topics.map((topic) => (
+            <li key={topic}>{topic}</li>
+          ))}
+        </ul>
         <div className="landing-hero__actions">
           <Link href="/register" className="app-btn app-btn--primary">
             {t.home.signUp}

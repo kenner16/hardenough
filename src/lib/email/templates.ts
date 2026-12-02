@@ -13,9 +13,9 @@ export function welcomeEmailHtml(input: { name: string; appUrl: string }) {
 <html>
   <body style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#1f2937;line-height:1.5;">
     <p>Hi ${name},</p>
-    <p>Your a_daptive account is ready. Open your dashboard to see assigned tests.</p>
+    <p>Your HardEnough account is ready. Open your dashboard to see assigned tests.</p>
     <p><a href="${appUrl}/login" style="color:#0f766e;">Log in</a></p>
-    <p style="color:#6b7280;font-size:13px;">— a_daptive</p>
+    <p style="color:#6b7280;font-size:13px;">— HardEnough</p>
   </body>
 </html>`;
 }
@@ -23,11 +23,11 @@ export function welcomeEmailHtml(input: { name: string; appUrl: string }) {
 export function welcomeEmailText(input: { name: string; appUrl: string }) {
   return `Hi ${input.name},
 
-Your a_daptive account is ready. Open your dashboard to see assigned tests.
+Your HardEnough account is ready. Open your dashboard to see assigned tests.
 
 Log in: ${input.appUrl}/login
 
-— a_daptive`;
+— HardEnough`;
 }
 
 export function inviteEmailHtml(input: {
@@ -38,8 +38,8 @@ export function inviteEmailHtml(input: {
   const groupName = escapeHtml(input.groupName);
   const registerUrl = escapeHtml(input.registerUrl);
   const by = input.invitedBy
-    ? `<p>${escapeHtml(input.invitedBy)} invited you to join <strong>${groupName}</strong> on a_daptive.</p>`
-    : `<p>You are invited to join <strong>${groupName}</strong> on a_daptive.</p>`;
+    ? `<p>${escapeHtml(input.invitedBy)} invited you to join <strong>${groupName}</strong> on HardEnough.</p>`
+    : `<p>You are invited to join <strong>${groupName}</strong> on HardEnough.</p>`;
   return `<!doctype html>
 <html>
   <body style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#1f2937;line-height:1.5;">
@@ -56,11 +56,11 @@ export function inviteEmailText(input: {
   invitedBy?: string;
 }) {
   const lead = input.invitedBy
-    ? `${input.invitedBy} invited you to join ${input.groupName} on a_daptive.`
-    : `You are invited to join ${input.groupName} on a_daptive.`;
+    ? `${input.invitedBy} invited you to join ${input.groupName} on HardEnough.`
+    : `You are invited to join ${input.groupName} on HardEnough.`;
   return `${lead}
 
 Sign up: ${input.registerUrl}
 
-— a_daptive`;
+— HardEnough`;
 }

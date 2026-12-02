@@ -1,6 +1,8 @@
-# a_daptive
+# HardEnough
 
-Open-source **adaptive learning** platform: teachers assign tests and courses to groups; students take attempts that adapt to their estimated ability (Ship 1 algorithm: **Elo–Rasch 1PL**).
+**Adaptive assessment of statistical skills** — [hardenough.pro](https://hardenough.pro/). Methodologists build a statistics item bank (descriptive statistics, probability, distributions, inference, regression, data interpretation); teachers assign tests to cohorts; respondents take attempts that adapt to their estimated ability (Ship 1 algorithm: **Elo–Rasch 1PL**), so each person sees fewer, better-targeted items.
+
+HardEnough is a fork of the open-source [a_daptive](https://github.com/dorohovea-code/a_daptive) platform (MIT). The adaptive engine, data model, and APIs are unchanged; internal identifiers (`a_daptive.items` exchange format, cookie names) keep the upstream names for compatibility.
 
 [Deploy guide](docs/DEPLOYMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Agent context](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License (MIT)](LICENSE)
 
@@ -23,8 +25,8 @@ Requirements: **Node.js 20+**. Database: **PostgreSQL** (Docker recommended) or 
 2. Then:
 
 ```bash
-git clone <repo-url> a_daptive
-cd a_daptive
+git clone https://github.com/kenner16/hardenough
+cd hardenough
 cp .env.example .env
 npm install
 npm run db:up          # starts Postgres on localhost:5432

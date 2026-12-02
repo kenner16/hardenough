@@ -95,7 +95,7 @@ function ShellHeader() {
     <header className="app-header">
       <div className="app-header__inner">
         <Link href="/" className="app-header__brand">
-          <span className="app-header__logo">a_daptive</span>
+          <span className="app-header__logo">HardEnough</span>
           <span className="app-header__tag">{t.brand.tagline}</span>
         </Link>
         <nav className="app-header__nav">

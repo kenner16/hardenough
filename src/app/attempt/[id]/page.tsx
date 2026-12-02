@@ -201,7 +201,7 @@ export default function AttemptPlayerPage() {
     return (
       <>
         <header className="player-header">
-          <span className="player-header__title">a_daptive</span>
+          <span className="player-header__title">HardEnough</span>
         </header>
         <div className="player-body">
           <p className="text-[var(--muted)]">Loading…</p>
