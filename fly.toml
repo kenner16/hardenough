@@ -1,0 +1,42 @@
+# Fly.io — HardEnough (https://hardenough.pro), Amsterdam.
+# Setup order and secrets: docs/FLY.md
+
+app = "hardenough"
+primary_region = "ams"
+
+[build]
+  [build.args]
+    NEXT_PUBLIC_DEFAULT_LOCALE = "en"
+
+[env]
+  NODE_ENV = "production"
+  DEFAULT_LOCALE = "en"
+  # APP_URL, AUTH_SECRET, DATABASE_URL (and optional RESEND_API_KEY, EMAIL_FROM,
+  # MIGRATE_DATABASE_URL) are Fly secrets — never put them here.
+
+[deploy]
+  # Uses MIGRATE_DATABASE_URL (direct, non-pooled) when set, else DATABASE_URL.
+  release_command = "sh -c 'DATABASE_URL=\"${MIGRATE_DATABASE_URL:-$DATABASE_URL}\" prisma migrate deploy --schema prisma/schema.prisma'"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 100
+    hard_limit = 200
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
