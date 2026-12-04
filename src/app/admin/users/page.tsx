@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CabinetPage, CabinetSection } from "@/components/RoleCabinet";
+import { CreateUserForm } from "@/components/CreateUserForm";
 import { useI18n } from "@/components/I18nProvider";
 
 type Role = "ADMIN" | "METHODIST" | "TEACHER" | "STUDENT";
@@ -33,6 +34,7 @@ export default function AdminUsersPage() {
   const [role, setRole] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
+  const [reloadKey, setReloadKey] = useState(0);
   const [data, setData] = useState<Listing | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -60,12 +62,14 @@ export default function AdminUsersPage() {
         if (err?.name !== "AbortError") setError(u.errors.generic);
       });
     return () => ctrl.abort();
-  }, [query, role, status, page, u.errors.generic]);
+  }, [query, role, status, page, reloadKey, u.errors.generic]);
 
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
   return (
     <CabinetPage title={u.title} lead={u.lead}>
+      <CreateUserForm mode="admin" onCreated={() => setReloadKey((k) => k + 1)} />
+
       <CabinetSection>
         <div className="cabinet-form cabinet-form--wide">
           <div className="grid gap-3 sm:grid-cols-3">

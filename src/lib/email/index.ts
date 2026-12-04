@@ -1,6 +1,8 @@
 import { Resend } from "resend";
 import { getAppUrl, getEmailFrom, isEmailConfigured } from "@/lib/env";
 import {
+  accountCreatedEmailHtml,
+  accountCreatedEmailText,
   inviteEmailHtml,
   inviteEmailText,
   passwordResetEmailHtml,
@@ -112,6 +114,29 @@ export async function sendPasswordResetEmail(input: {
     subject: "Reset your HardEnough password",
     html: passwordResetEmailHtml({ name: input.name, resetUrl }),
     text: passwordResetEmailText({ name: input.name, resetUrl }),
+  });
+}
+
+export async function sendAccountCreatedEmail(input: {
+  to: string;
+  name: string;
+  createdBy: string;
+  token: string;
+}): Promise<SendEmailResult> {
+  const signInUrl = `${getAppUrl()}/reset-password?token=${encodeURIComponent(input.token)}&welcome=1`;
+  return sendEmail({
+    to: input.to,
+    subject: "Your HardEnough account",
+    html: accountCreatedEmailHtml({
+      name: input.name,
+      createdBy: input.createdBy,
+      signInUrl,
+    }),
+    text: accountCreatedEmailText({
+      name: input.name,
+      createdBy: input.createdBy,
+      signInUrl,
+    }),
   });
 }
 

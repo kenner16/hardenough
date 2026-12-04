@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CabinetPage, CabinetSection } from "@/components/RoleCabinet";
+import { CreateUserForm } from "@/components/CreateUserForm";
 
 type Group = {
   id: string;
@@ -90,6 +91,8 @@ export default function TeacherGroupsPage() {
           </ul>
         )}
       </CabinetSection>
+
+      <CreateUserForm mode="teacher" onCreated={reload} />
 
       <div className="cabinet-form-grid">
         <CabinetSection title="Create subgroup">
