@@ -15,6 +15,7 @@ export type Dictionary = {
     logIn: string;
     signUp: string;
     logOut: string;
+    account: string;
     role: string;
     language: string;
   };
@@ -62,6 +63,27 @@ export type Dictionary = {
     createAccount: string;
     haveAccount: string;
     loading: string;
+  };
+  account: {
+    title: string;
+    lead: string;
+    changePasswordTitle: string;
+    currentPassword: string;
+    newPassword: string;
+    confirmPassword: string;
+    passwordHint: string;
+    submit: string;
+    saving: string;
+    success: string;
+    errors: {
+      currentRequired: string;
+      currentInvalid: string;
+      passwordTooShort: string;
+      sameAsCurrent: string;
+      mismatch: string;
+      tooMany: string;
+      generic: string;
+    };
   };
   dashboard: {
     title: string;
@@ -141,6 +163,7 @@ export const en: Dictionary = {
     logIn: "Log in",
     signUp: "Sign up",
     logOut: "Log out",
+    account: "Account",
     role: "Role",
     language: "Language",
   },
@@ -230,6 +253,27 @@ export const en: Dictionary = {
     haveAccount: "Already have an account?",
     loading: "Loading…",
   },
+  account: {
+    title: "Account",
+    lead: "Signed in as {email}.",
+    changePasswordTitle: "Change password",
+    currentPassword: "Current password",
+    newPassword: "New password",
+    confirmPassword: "Confirm new password",
+    passwordHint: "At least 8 characters. Use a password you do not use elsewhere.",
+    submit: "Change password",
+    saving: "Saving…",
+    success: "Password changed.",
+    errors: {
+      currentRequired: "Enter your current password.",
+      currentInvalid: "Current password is incorrect.",
+      passwordTooShort: "New password must be at least 8 characters.",
+      sameAsCurrent: "New password must differ from the current one.",
+      mismatch: "New passwords do not match.",
+      tooMany: "Too many attempts. Try again later.",
+      generic: "Could not change password. Try again.",
+    },
+  },
   dashboard: {
     title: "My tests",
     lead: "Assigned tests for your group. Start or continue an attempt.",
@@ -308,6 +352,7 @@ export const ru: Dictionary = {
     logIn: "Войти",
     signUp: "Регистрация",
     logOut: "Выйти",
+    account: "Аккаунт",
     role: "Роль",
     language: "Язык",
   },
@@ -396,6 +441,27 @@ export const ru: Dictionary = {
     createAccount: "Создать аккаунт",
     haveAccount: "Уже есть аккаунт?",
     loading: "Загрузка…",
+  },
+  account: {
+    title: "Аккаунт",
+    lead: "Вы вошли как {email}.",
+    changePasswordTitle: "Смена пароля",
+    currentPassword: "Текущий пароль",
+    newPassword: "Новый пароль",
+    confirmPassword: "Повторите новый пароль",
+    passwordHint: "Не короче 8 символов. Не используйте пароль, который применяете в других местах.",
+    submit: "Сменить пароль",
+    saving: "Сохранение…",
+    success: "Пароль изменён.",
+    errors: {
+      currentRequired: "Введите текущий пароль.",
+      currentInvalid: "Текущий пароль неверен.",
+      passwordTooShort: "Новый пароль должен быть не короче 8 символов.",
+      sameAsCurrent: "Новый пароль должен отличаться от текущего.",
+      mismatch: "Новые пароли не совпадают.",
+      tooMany: "Слишком много попыток. Попробуйте позже.",
+      generic: "Не удалось сменить пароль. Попробуйте ещё раз.",
+    },
   },
   dashboard: {
     title: "Мои тесты",

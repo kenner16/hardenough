@@ -178,10 +178,14 @@ function ShellHeader() {
                   </select>
                 </label>
               )}
-              <span className="app-header__user">
+              <Link
+                href="/account"
+                className={`app-header__user ${active("/account")}`}
+                title={t.nav.account}
+              >
                 {user.name}
                 <span className="app-header__role">{t.roles[user.activeRole]}</span>
-              </span>
+              </Link>
               <button type="button" className="app-btn app-btn--link" onClick={logout}>
                 {t.nav.logOut}
               </button>
