@@ -36,6 +36,7 @@ export async function middleware(request: NextRequest) {
     "/api/export",
     "/api/auth/switch-role",
     "/api/auth/change-password",
+    "/api/admin",
   ];
 
   const needsAuth = protectedPrefixes.some((p) => pathname.startsWith(p));
@@ -56,6 +57,26 @@ export async function middleware(request: NextRequest) {
     url.pathname = "/login";
     url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
+  }
+
+  if (session?.mustChangePassword) {
+    const allowed =
+      pathname === "/account" || pathname === "/api/auth/change-password";
+    if (!allowed) {
+      if (pathname.startsWith("/api/")) {
+        return NextResponse.json(
+          {
+            error: "Password change required",
+            code: "password_change_required",
+          },
+          { status: 403 },
+        );
+      }
+      const url = request.nextUrl.clone();
+      url.pathname = "/account";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
   }
 
   if (session) {
@@ -117,5 +138,6 @@ export const config = {
     "/api/export/:path*",
     "/api/auth/switch-role",
     "/api/auth/change-password",
+    "/api/admin/:path*",
   ],
 };

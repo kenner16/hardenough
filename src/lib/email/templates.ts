@@ -64,3 +64,36 @@ Sign up: ${input.registerUrl}
 
 — HardEnough`;
 }
+
+export function passwordResetEmailHtml(input: {
+  name: string;
+  resetUrl: string;
+}) {
+  const name = escapeHtml(input.name);
+  const resetUrl = escapeHtml(input.resetUrl);
+  return `<!doctype html>
+<html>
+  <body style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#1f2937;line-height:1.5;">
+    <p>Hi ${name},</p>
+    <p>An administrator started a password reset for your HardEnough account. The link works once and expires in 24 hours.</p>
+    <p><a href="${resetUrl}" style="display:inline-block;background:#0f766e;color:#fff;text-decoration:none;padding:10px 16px;border-radius:6px;font-weight:600;">Set a new password</a></p>
+    <p style="color:#6b7280;font-size:13px;">Or paste this link:<br>${resetUrl}</p>
+    <p style="color:#6b7280;font-size:13px;">If you did not expect this, you can ignore this email.</p>
+  </body>
+</html>`;
+}
+
+export function passwordResetEmailText(input: {
+  name: string;
+  resetUrl: string;
+}) {
+  return `Hi ${input.name},
+
+An administrator started a password reset for your HardEnough account. The link works once and expires in 24 hours.
+
+Set a new password: ${input.resetUrl}
+
+If you did not expect this, you can ignore this email.
+
+— HardEnough`;
+}

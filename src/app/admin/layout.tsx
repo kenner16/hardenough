@@ -19,6 +19,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           label: c.groups,
           description: c.groupsDesc,
         },
+        { href: "/admin/users", label: c.users, description: c.usersDesc },
       ]}
     >
       {children}

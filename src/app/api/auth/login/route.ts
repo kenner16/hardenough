@@ -52,6 +52,13 @@ export async function POST(req: Request) {
     );
   }
 
+  if (user.disabledAt || user.deletedAt) {
+    return NextResponse.json(
+      { error: "This account is disabled", code: "account_disabled" },
+      { status: 403 },
+    );
+  }
+
   const session = await buildSessionForUser(user.id);
   if (!session) {
     return NextResponse.json({ error: "No roles assigned" }, { status: 403 });
@@ -72,7 +79,10 @@ export async function POST(req: Request) {
 
   return NextResponse.json({
     user: session,
-    redirect: homeForRole(session.activeRole),
+    redirect: session.mustChangePassword
+      ? "/account"
+      : homeForRole(session.activeRole),
+    mustChangePassword: session.mustChangePassword,
     locale: user.preferredLocale,
   });
 }
