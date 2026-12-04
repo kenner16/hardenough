@@ -37,6 +37,7 @@ export async function middleware(request: NextRequest) {
     "/api/auth/switch-role",
     "/api/auth/change-password",
     "/api/admin",
+    "/api/users",
   ];
 
   const needsAuth = protectedPrefixes.some((p) => pathname.startsWith(p));

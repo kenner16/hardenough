@@ -97,3 +97,39 @@ If you did not expect this, you can ignore this email.
 
 — HardEnough`;
 }
+
+export function accountCreatedEmailHtml(input: {
+  name: string;
+  createdBy: string;
+  signInUrl: string;
+}) {
+  const name = escapeHtml(input.name);
+  const createdBy = escapeHtml(input.createdBy);
+  const signInUrl = escapeHtml(input.signInUrl);
+  return `<!doctype html>
+<html>
+  <body style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#1f2937;line-height:1.5;">
+    <p>Hi ${name},</p>
+    <p>${createdBy} created a HardEnough account for you. Use the link below to choose your password. The link works once and expires in 7 days.</p>
+    <p><a href="${signInUrl}" style="display:inline-block;background:#0f766e;color:#fff;text-decoration:none;padding:10px 16px;border-radius:6px;font-weight:600;">Set your password</a></p>
+    <p style="color:#6b7280;font-size:13px;">Or paste this link:<br>${signInUrl}</p>
+    <p style="color:#6b7280;font-size:13px;">If you did not expect this, you can ignore this email.</p>
+  </body>
+</html>`;
+}
+
+export function accountCreatedEmailText(input: {
+  name: string;
+  createdBy: string;
+  signInUrl: string;
+}) {
+  return `Hi ${input.name},
+
+${input.createdBy} created a HardEnough account for you. Use the link below to choose your password. The link works once and expires in 7 days.
+
+Set your password: ${input.signInUrl}
+
+If you did not expect this, you can ignore this email.
+
+— HardEnough`;
+}

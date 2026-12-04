@@ -9,7 +9,9 @@ const FIELD = "border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5";
 
 function ResetForm() {
   const { t } = useI18n();
-  const token = useSearchParams().get("token") ?? "";
+  const params = useSearchParams();
+  const token = params.get("token") ?? "";
+  const welcome = params.get("welcome") === "1";
   const r = t.resetPassword;
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -56,7 +58,7 @@ function ResetForm() {
         className="text-3xl tracking-tight sm:text-4xl"
         style={{ fontFamily: "var(--font-display)" }}
       >
-        {r.title}
+        {welcome ? r.welcomeTitle : r.title}
       </h1>
       {!token ? (
         <p className="mt-3 text-[var(--danger)]" role="alert">
@@ -76,7 +78,9 @@ function ResetForm() {
         </div>
       ) : (
         <>
-          <p className="mt-3 text-[var(--muted)]">{r.lead}</p>
+          <p className="mt-3 text-[var(--muted)]">
+            {welcome ? r.welcomeLead : r.lead}
+          </p>
           <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-4">
             <label className="flex flex-col gap-1.5 text-sm">
               <span className="font-medium text-[var(--muted)]">

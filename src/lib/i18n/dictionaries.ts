@@ -88,6 +88,45 @@ export type AdminUsersDict = {
   };
 };
 
+export type CreateUserDict = {
+  title: string;
+  adminLead: string;
+  teacherTitle: string;
+  teacherLead: string;
+  name: string;
+  email: string;
+  rolesLabel: string;
+  groupLabel: string;
+  groupPlaceholder: string;
+  noGroups: string;
+  sendEmailLabel: string;
+  submit: string;
+  creating: string;
+  created: string;
+  credentialsTitle: string;
+  credentialsNote: string;
+  generatedPassword: string;
+  signInLink: string;
+  linkNote: string;
+  emailSent: string;
+  emailFailed: string;
+  copy: string;
+  copied: string;
+  openUser: string;
+  dismiss: string;
+  errors: {
+    generic: string;
+    tooMany: string;
+    invalidName: string;
+    invalidEmail: string;
+    rolesRequired: string;
+    groupRequired: string;
+    groupNotFound: string;
+    emailTaken: string;
+    forbidden: string;
+  };
+};
+
 export type ResetPasswordDict = {
   title: string;
   lead: string;
@@ -99,6 +138,8 @@ export type ResetPasswordDict = {
   success: string;
   goToLogin: string;
   missingToken: string;
+  welcomeTitle: string;
+  welcomeLead: string;
   errors: {
     invalidToken: string;
     passwordTooShort: string;
@@ -259,6 +300,7 @@ export type Dictionary = {
     };
   };
   adminUsers: AdminUsersDict;
+  createUser: CreateUserDict;
   resetPassword: ResetPasswordDict;
 };
 
@@ -350,6 +392,45 @@ const ADMIN_USERS_EN: AdminUsersDict = {
   },
 };
 
+const CREATE_USER_EN: CreateUserDict = {
+  title: "Add user",
+  adminLead: "Create an account with a generated password and a one-time sign-in link.",
+  teacherTitle: "Add student",
+  teacherLead: "Create a student in one of your groups. They get a generated password and a one-time link to choose their own.",
+  name: "Full name",
+  email: "Email",
+  rolesLabel: "Roles",
+  groupLabel: "Group",
+  groupPlaceholder: "Select a group",
+  noGroups: "No groups available yet.",
+  sendEmailLabel: "Email the sign-in link to the user",
+  submit: "Create account",
+  creating: "Creating…",
+  created: "Account created for {email}.",
+  credentialsTitle: "Share these credentials",
+  credentialsNote: "Shown once. The user must change the password at first sign-in, or choose their own through the link.",
+  generatedPassword: "Generated password",
+  signInLink: "One-time sign-in link",
+  linkNote: "Single-use, valid for 7 days. Opens a page where the user sets their own password.",
+  emailSent: "Email sent.",
+  emailFailed: "Email could not be sent; share the link manually.",
+  copy: "Copy",
+  copied: "Copied",
+  openUser: "Open user",
+  dismiss: "Done",
+  errors: {
+    generic: "Could not create the account. Try again.",
+    tooMany: "Too many requests. Try again later.",
+    invalidName: "Name must be 2 to 100 characters.",
+    invalidEmail: "Enter a valid email.",
+    rolesRequired: "Select at least one role.",
+    groupRequired: "Select a group for the student.",
+    groupNotFound: "Group not found.",
+    emailTaken: "A user with this email already exists.",
+    forbidden: "You cannot create this account.",
+  },
+};
+
 const RESET_EN: ResetPasswordDict = {
   title: "Set a new password",
   lead: "Choose a new password for your account.",
@@ -361,6 +442,8 @@ const RESET_EN: ResetPasswordDict = {
   success: "Password updated. You can log in now.",
   goToLogin: "Go to log in",
   missingToken: "This reset link is incomplete. Ask an administrator for a new one.",
+  welcomeTitle: "Welcome to HardEnough",
+  welcomeLead: "Choose a password for your new account. The link works once.",
   errors: {
     invalidToken: "This reset link is invalid, expired or already used.",
     passwordTooShort: "Password must be at least 8 characters.",
@@ -562,6 +645,7 @@ export const en: Dictionary = {
     },
   },
   adminUsers: ADMIN_USERS_EN,
+  createUser: CREATE_USER_EN,
   resetPassword: RESET_EN,
 };
 
@@ -653,6 +737,45 @@ const ADMIN_USERS_RU: AdminUsersDict = {
   },
 };
 
+const CREATE_USER_RU: CreateUserDict = {
+  title: "Добавить пользователя",
+  adminLead: "Создайте аккаунт со сгенерированным паролем и одноразовой ссылкой для входа.",
+  teacherTitle: "Добавить студента",
+  teacherLead: "Создайте студента в одной из своих групп. Он получит сгенерированный пароль и одноразовую ссылку, чтобы задать свой.",
+  name: "Полное имя",
+  email: "Email",
+  rolesLabel: "Роли",
+  groupLabel: "Группа",
+  groupPlaceholder: "Выберите группу",
+  noGroups: "Пока нет доступных групп.",
+  sendEmailLabel: "Отправить ссылку для входа на email",
+  submit: "Создать аккаунт",
+  creating: "Создание…",
+  created: "Аккаунт для {email} создан.",
+  credentialsTitle: "Передайте эти данные",
+  credentialsNote: "Показано один раз. При первом входе пользователь должен сменить пароль или задать свой по ссылке.",
+  generatedPassword: "Сгенерированный пароль",
+  signInLink: "Одноразовая ссылка для входа",
+  linkNote: "Действует один раз, 7 дней. Открывает страницу, где пользователь задаёт свой пароль.",
+  emailSent: "Письмо отправлено.",
+  emailFailed: "Письмо не отправлено; передайте ссылку вручную.",
+  copy: "Копировать",
+  copied: "Скопировано",
+  openUser: "Открыть пользователя",
+  dismiss: "Готово",
+  errors: {
+    generic: "Не удалось создать аккаунт. Попробуйте ещё раз.",
+    tooMany: "Слишком много запросов. Попробуйте позже.",
+    invalidName: "Имя должно быть от 2 до 100 символов.",
+    invalidEmail: "Введите корректный email.",
+    rolesRequired: "Выберите хотя бы одну роль.",
+    groupRequired: "Выберите группу для студента.",
+    groupNotFound: "Группа не найдена.",
+    emailTaken: "Пользователь с таким email уже существует.",
+    forbidden: "Вы не можете создать такой аккаунт.",
+  },
+};
+
 const RESET_RU: ResetPasswordDict = {
   title: "Новый пароль",
   lead: "Задайте новый пароль для вашего аккаунта.",
@@ -664,6 +787,8 @@ const RESET_RU: ResetPasswordDict = {
   success: "Пароль обновлён. Теперь можно войти.",
   goToLogin: "Перейти ко входу",
   missingToken: "Ссылка для сброса неполная. Попросите администратора создать новую.",
+  welcomeTitle: "Добро пожаловать в HardEnough",
+  welcomeLead: "Задайте пароль для нового аккаунта. Ссылка работает один раз.",
   errors: {
     invalidToken: "Ссылка недействительна, истекла или уже использована.",
     passwordTooShort: "Пароль должен быть не короче 8 символов.",
@@ -865,6 +990,7 @@ export const ru: Dictionary = {
     },
   },
   adminUsers: ADMIN_USERS_RU,
+  createUser: CREATE_USER_RU,
   resetPassword: RESET_RU,
 };
 
