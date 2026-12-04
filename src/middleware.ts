@@ -17,6 +17,7 @@ export async function middleware(request: NextRequest) {
   }
 
   const protectedPrefixes = [
+    "/account",
     "/dashboard",
     "/teacher",
     "/methodist",
@@ -34,6 +35,7 @@ export async function middleware(request: NextRequest) {
     "/api/students",
     "/api/export",
     "/api/auth/switch-role",
+    "/api/auth/change-password",
   ];
 
   const needsAuth = protectedPrefixes.some((p) => pathname.startsWith(p));
@@ -95,6 +97,7 @@ export const config = {
   matcher: [
     "/login",
     "/register",
+    "/account",
     "/dashboard/:path*",
     "/teacher/:path*",
     "/methodist/:path*",
@@ -113,5 +116,6 @@ export const config = {
     "/api/students/:path*",
     "/api/export/:path*",
     "/api/auth/switch-role",
+    "/api/auth/change-password",
   ],
 };
