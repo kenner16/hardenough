@@ -35,12 +35,35 @@ model User {
   preferredLocale String?
   studentId       String?      @unique
   createdAt       DateTime     @default(now())
+  /// Set when an admin disables the account; blocks login and invalidates sessions
+  disabledAt      DateTime?
+  /// Set when the account was anonymized (PII scrubbed, login impossible)
+  deletedAt       DateTime?
+  /// Admin-forced password change on next login
+  mustChangePassword Boolean   @default(false)
+  /// Bumped to invalidate every previously issued session cookie
+  sessionVersion  Int          @default(0)
   student         Student?     @relation(fields: [studentId], references: [id], onDelete: Cascade)
   roles           UserRole[]
+  passwordResets  PasswordResetToken[]
   teacherGroups   TeacherGroup[]
   createdTests    Test[]       @relation("TestCreator")
   assignments     Assignment[] @relation("AssignmentCreator")
   itemsCreated    Item[]       @relation("ItemCreator")
+}
+
+/// One-time password reset link; only the SHA-256 hash of the token is stored.
+model PasswordResetToken {
+  id          String    @id @default(cuid())
+  userId      String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdById String?
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model UserRole {

@@ -3,6 +3,8 @@ import { getAppUrl, getEmailFrom, isEmailConfigured } from "@/lib/env";
 import {
   inviteEmailHtml,
   inviteEmailText,
+  passwordResetEmailHtml,
+  passwordResetEmailText,
   welcomeEmailHtml,
   welcomeEmailText,
 } from "@/lib/email/templates";
@@ -96,6 +98,20 @@ export async function sendInviteEmail(input: {
       invitedBy: input.invitedBy,
     }),
     idempotencyKey: `invite/${input.token}/${input.to.toLowerCase()}`,
+  });
+}
+
+export async function sendPasswordResetEmail(input: {
+  to: string;
+  name: string;
+  token: string;
+}): Promise<SendEmailResult> {
+  const resetUrl = `${getAppUrl()}/reset-password?token=${encodeURIComponent(input.token)}`;
+  return sendEmail({
+    to: input.to,
+    subject: "Reset your HardEnough password",
+    html: passwordResetEmailHtml({ name: input.name, resetUrl }),
+    text: passwordResetEmailText({ name: input.name, resetUrl }),
   });
 }
 

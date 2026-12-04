@@ -26,11 +26,21 @@ function LoginForm() {
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Login failed");
+      if (!res.ok) {
+        if (data.code === "account_disabled") {
+          setError(t.auth.accountDisabled);
+          return;
+        }
+        throw new Error(data.error ?? "Login failed");
+      }
       if (data.locale) {
         await setLocale(data.locale);
       }
-      router.replace(next || data.redirect || "/dashboard");
+      router.replace(
+        data.mustChangePassword
+          ? data.redirect
+          : next || data.redirect || "/dashboard",
+      );
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : t.common.error);

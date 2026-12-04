@@ -6,6 +6,7 @@ import {
   createSessionToken,
   getSession,
   setSessionCookie,
+  homeForRole,
 } from "@/lib/auth";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { passwordPolicyError } from "@/lib/security";
@@ -76,12 +77,19 @@ export async function POST(req: Request) {
 
   await prisma.user.update({
     where: { id: user.id },
-    data: { passwordHash: await bcrypt.hash(newPassword, 12) },
+    data: {
+      passwordHash: await bcrypt.hash(newPassword, 12),
+      mustChangePassword: false,
+      sessionVersion: { increment: 1 },
+    },
   });
 
   const next = await buildSessionForUser(user.id, session.activeRole);
   if (next) {
     await setSessionCookie(await createSessionToken(next));
   }
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({
+    ok: true,
+    redirect: next ? homeForRole(next.activeRole) : "/",
+  });
 }

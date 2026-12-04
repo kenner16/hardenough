@@ -1,5 +1,113 @@
 import type { Locale } from "@/lib/i18n/config";
 
+export type AdminUsersDict = {
+  title: string;
+  lead: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  roleFilter: string;
+  allRoles: string;
+  statusFilter: string;
+  statusAll: string;
+  statusActive: string;
+  statusDisabled: string;
+  statusAnonymized: string;
+  total: string;
+  empty: string;
+  loading: string;
+  manage: string;
+  prev: string;
+  next: string;
+  pageOf: string;
+  badgeDisabled: string;
+  badgeAnonymized: string;
+  badgeMustChange: string;
+  badgeYou: string;
+  back: string;
+  created: string;
+  noRoles: string;
+  rolesTitle: string;
+  rolesLead: string;
+  studentRoleHint: string;
+  saveRoles: string;
+  rolesSaved: string;
+  statusTitle: string;
+  statusActiveLead: string;
+  statusDisabledLead: string;
+  disable: string;
+  reactivate: string;
+  disabledDone: string;
+  reactivatedDone: string;
+  passwordTitle: string;
+  passwordLead: string;
+  newPasswordLabel: string;
+  newPasswordHint: string;
+  forceChangeLabel: string;
+  setPassword: string;
+  passwordSetDone: string;
+  generatedPassword: string;
+  generatedPasswordNote: string;
+  forceChangeTitle: string;
+  forceChangeOn: string;
+  forceChangeOff: string;
+  forceChangeEnable: string;
+  forceChangeDisable: string;
+  forceChangeDone: string;
+  linkTitle: string;
+  linkLead: string;
+  sendEmailLabel: string;
+  createLink: string;
+  linkCreated: string;
+  linkNote: string;
+  emailSent: string;
+  emailFailed: string;
+  copy: string;
+  copied: string;
+  dangerTitle: string;
+  dangerLead: string;
+  attemptsNote: string;
+  confirmEmailLabel: string;
+  anonymize: string;
+  anonymizeDesc: string;
+  deletePermanently: string;
+  deleteDesc: string;
+  anonymizedDone: string;
+  deletedDone: string;
+  working: string;
+  errors: {
+    generic: string;
+    tooMany: string;
+    notFound: string;
+    selfLockout: string;
+    lastAdmin: string;
+    rolesRequired: string;
+    studentRequiresGroup: string;
+    userDeleted: string;
+    passwordTooShort: string;
+    confirmMismatch: string;
+  };
+};
+
+export type ResetPasswordDict = {
+  title: string;
+  lead: string;
+  newPassword: string;
+  confirmPassword: string;
+  passwordHint: string;
+  submit: string;
+  saving: string;
+  success: string;
+  goToLogin: string;
+  missingToken: string;
+  errors: {
+    invalidToken: string;
+    passwordTooShort: string;
+    mismatch: string;
+    tooMany: string;
+    generic: string;
+  };
+};
+
 export type Dictionary = {
   brand: {
     name: string;
@@ -63,10 +171,12 @@ export type Dictionary = {
     createAccount: string;
     haveAccount: string;
     loading: string;
+    accountDisabled: string;
   };
   account: {
     title: string;
     lead: string;
+    forcedNotice: string;
     changePasswordTitle: string;
     currentPassword: string;
     newPassword: string;
@@ -144,8 +254,120 @@ export type Dictionary = {
       overviewDesc: string;
       groups: string;
       groupsDesc: string;
+      users: string;
+      usersDesc: string;
     };
   };
+  adminUsers: AdminUsersDict;
+  resetPassword: ResetPasswordDict;
+};
+
+const ADMIN_USERS_EN: AdminUsersDict = {
+  title: "Users",
+  lead: "Find accounts, manage roles and access, reset passwords, or remove people.",
+  searchLabel: "Search",
+  searchPlaceholder: "Name or email",
+  roleFilter: "Role",
+  allRoles: "All roles",
+  statusFilter: "Status",
+  statusAll: "Any status",
+  statusActive: "Active",
+  statusDisabled: "Disabled",
+  statusAnonymized: "Anonymized",
+  total: "{n} users",
+  empty: "No users match these filters.",
+  loading: "Loading…",
+  manage: "Manage",
+  prev: "Previous",
+  next: "Next",
+  pageOf: "Page {page} of {pages}",
+  badgeDisabled: "Disabled",
+  badgeAnonymized: "Anonymized",
+  badgeMustChange: "Must change password",
+  badgeYou: "You",
+  back: "All users",
+  created: "Created {date}",
+  noRoles: "No roles",
+  rolesTitle: "Roles",
+  rolesLead: "A user keeps at least one role. Changes sign the user out so they pick up the new access.",
+  studentRoleHint: "Student needs a student profile, which is created when someone signs up with a group invite.",
+  saveRoles: "Save roles",
+  rolesSaved: "Roles updated.",
+  statusTitle: "Account access",
+  statusActiveLead: "This account can sign in.",
+  statusDisabledLead: "This account is disabled and cannot sign in. Existing sessions were ended.",
+  disable: "Disable account",
+  reactivate: "Reactivate account",
+  disabledDone: "Account disabled.",
+  reactivatedDone: "Account reactivated.",
+  passwordTitle: "Set password",
+  passwordLead: "Choose a password for the user, or leave it empty to generate one. Their sessions end immediately.",
+  newPasswordLabel: "New password (optional)",
+  newPasswordHint: "At least 8 characters. Empty = generate a random one.",
+  forceChangeLabel: "Require the user to change it at next login",
+  setPassword: "Set password",
+  passwordSetDone: "Password updated.",
+  generatedPassword: "Generated password",
+  generatedPasswordNote: "Shown once. Share it through a secure channel.",
+  forceChangeTitle: "Password change on next login",
+  forceChangeOn: "The user must set a new password at next login.",
+  forceChangeOff: "No password change is required.",
+  forceChangeEnable: "Require change",
+  forceChangeDisable: "Remove requirement",
+  forceChangeDone: "Setting saved.",
+  linkTitle: "One-time reset link",
+  linkLead: "Creates a single-use link valid for 24 hours. The user chooses their own password.",
+  sendEmailLabel: "Also email the link to the user",
+  createLink: "Create reset link",
+  linkCreated: "Reset link created.",
+  linkNote: "Shown once; any earlier unused link was revoked.",
+  emailSent: "Email sent.",
+  emailFailed: "Email could not be sent; share the link manually.",
+  copy: "Copy",
+  copied: "Copied",
+  dangerTitle: "Remove user",
+  dangerLead: "Type the user's email to confirm. Anonymizing keeps aggregate attempt data but removes personal details; deleting also removes their attempts.",
+  attemptsNote: "{n} recorded attempts.",
+  confirmEmailLabel: "Confirm email",
+  anonymize: "Anonymize",
+  anonymizeDesc: "Scrub name and email, remove roles and access, keep anonymous results.",
+  deletePermanently: "Delete permanently",
+  deleteDesc: "Remove the account and all of its attempts. This cannot be undone.",
+  anonymizedDone: "Account anonymized.",
+  deletedDone: "Account deleted.",
+  working: "Working…",
+  errors: {
+    generic: "Something went wrong. Try again.",
+    tooMany: "Too many requests. Try again later.",
+    notFound: "User not found.",
+    selfLockout: "You cannot lock yourself out or remove your own account.",
+    lastAdmin: "At least one active administrator is required.",
+    rolesRequired: "Select at least one role.",
+    studentRequiresGroup: "Student needs a student profile; invite the user into a group instead.",
+    userDeleted: "This account is anonymized and can no longer be changed.",
+    passwordTooShort: "Password must be at least 8 characters.",
+    confirmMismatch: "The email does not match.",
+  },
+};
+
+const RESET_EN: ResetPasswordDict = {
+  title: "Set a new password",
+  lead: "Choose a new password for your account.",
+  newPassword: "New password",
+  confirmPassword: "Confirm new password",
+  passwordHint: "At least 8 characters. Use a password you do not use elsewhere.",
+  submit: "Set password",
+  saving: "Saving…",
+  success: "Password updated. You can log in now.",
+  goToLogin: "Go to log in",
+  missingToken: "This reset link is incomplete. Ask an administrator for a new one.",
+  errors: {
+    invalidToken: "This reset link is invalid, expired or already used.",
+    passwordTooShort: "Password must be at least 8 characters.",
+    mismatch: "Passwords do not match.",
+    tooMany: "Too many attempts. Try again later.",
+    generic: "Could not set the password. Try again.",
+  },
 };
 
 export const en: Dictionary = {
@@ -252,10 +474,12 @@ export const en: Dictionary = {
     createAccount: "Create account",
     haveAccount: "Already have an account?",
     loading: "Loading…",
+    accountDisabled: "This account is disabled. Contact an administrator.",
   },
   account: {
     title: "Account",
     lead: "Signed in as {email}.",
+    forcedNotice: "An administrator requires you to set a new password before continuing.",
     changePasswordTitle: "Change password",
     currentPassword: "Current password",
     newPassword: "New password",
@@ -333,7 +557,119 @@ export const en: Dictionary = {
       overviewDesc: "Shortcuts and status",
       groups: "Groups",
       groupsDesc: "Create and review groups",
+      users: "Users",
+      usersDesc: "Roles, access and passwords",
     },
+  },
+  adminUsers: ADMIN_USERS_EN,
+  resetPassword: RESET_EN,
+};
+
+const ADMIN_USERS_RU: AdminUsersDict = {
+  title: "Пользователи",
+  lead: "Поиск аккаунтов, роли и доступ, сброс паролей и удаление людей.",
+  searchLabel: "Поиск",
+  searchPlaceholder: "Имя или email",
+  roleFilter: "Роль",
+  allRoles: "Все роли",
+  statusFilter: "Статус",
+  statusAll: "Любой статус",
+  statusActive: "Активные",
+  statusDisabled: "Отключённые",
+  statusAnonymized: "Анонимизированные",
+  total: "Пользователей: {n}",
+  empty: "Нет пользователей по этим фильтрам.",
+  loading: "Загрузка…",
+  manage: "Управлять",
+  prev: "Назад",
+  next: "Вперёд",
+  pageOf: "Страница {page} из {pages}",
+  badgeDisabled: "Отключён",
+  badgeAnonymized: "Анонимизирован",
+  badgeMustChange: "Нужна смена пароля",
+  badgeYou: "Вы",
+  back: "Все пользователи",
+  created: "Создан {date}",
+  noRoles: "Нет ролей",
+  rolesTitle: "Роли",
+  rolesLead: "У пользователя должна остаться хотя бы одна роль. После изменения он выходит из системы, чтобы получить новый доступ.",
+  studentRoleHint: "Для роли «Студент» нужен профиль студента — он создаётся при регистрации по инвайту группы.",
+  saveRoles: "Сохранить роли",
+  rolesSaved: "Роли обновлены.",
+  statusTitle: "Доступ к аккаунту",
+  statusActiveLead: "Этот аккаунт может входить в систему.",
+  statusDisabledLead: "Аккаунт отключён и не может входить. Текущие сессии завершены.",
+  disable: "Отключить аккаунт",
+  reactivate: "Включить аккаунт",
+  disabledDone: "Аккаунт отключён.",
+  reactivatedDone: "Аккаунт снова активен.",
+  passwordTitle: "Задать пароль",
+  passwordLead: "Задайте пароль пользователю или оставьте поле пустым, чтобы сгенерировать его. Сессии пользователя завершаются сразу.",
+  newPasswordLabel: "Новый пароль (необязательно)",
+  newPasswordHint: "Не короче 8 символов. Пусто — сгенерировать случайный.",
+  forceChangeLabel: "Потребовать смену пароля при следующем входе",
+  setPassword: "Задать пароль",
+  passwordSetDone: "Пароль обновлён.",
+  generatedPassword: "Сгенерированный пароль",
+  generatedPasswordNote: "Показан один раз. Передайте его по защищённому каналу.",
+  forceChangeTitle: "Смена пароля при следующем входе",
+  forceChangeOn: "Пользователь должен задать новый пароль при следующем входе.",
+  forceChangeOff: "Смена пароля не требуется.",
+  forceChangeEnable: "Потребовать смену",
+  forceChangeDisable: "Снять требование",
+  forceChangeDone: "Настройка сохранена.",
+  linkTitle: "Одноразовая ссылка для сброса",
+  linkLead: "Создаёт одноразовую ссылку на 24 часа. Пользователь сам выбирает пароль.",
+  sendEmailLabel: "Также отправить ссылку пользователю по email",
+  createLink: "Создать ссылку",
+  linkCreated: "Ссылка создана.",
+  linkNote: "Показана один раз; прежние неиспользованные ссылки отозваны.",
+  emailSent: "Письмо отправлено.",
+  emailFailed: "Письмо не отправлено; передайте ссылку вручную.",
+  copy: "Копировать",
+  copied: "Скопировано",
+  dangerTitle: "Удаление пользователя",
+  dangerLead: "Введите email пользователя для подтверждения. Анонимизация сохраняет обезличенные результаты, но убирает персональные данные; удаление также стирает попытки.",
+  attemptsNote: "Записанных попыток: {n}.",
+  confirmEmailLabel: "Подтвердите email",
+  anonymize: "Анонимизировать",
+  anonymizeDesc: "Стереть имя и email, убрать роли и доступ, сохранить обезличенные результаты.",
+  deletePermanently: "Удалить навсегда",
+  deleteDesc: "Удалить аккаунт и все его попытки. Это нельзя отменить.",
+  anonymizedDone: "Аккаунт анонимизирован.",
+  deletedDone: "Аккаунт удалён.",
+  working: "Выполняется…",
+  errors: {
+    generic: "Что-то пошло не так. Попробуйте ещё раз.",
+    tooMany: "Слишком много запросов. Попробуйте позже.",
+    notFound: "Пользователь не найден.",
+    selfLockout: "Нельзя заблокировать себя или удалить свой аккаунт.",
+    lastAdmin: "Должен остаться хотя бы один активный администратор.",
+    rolesRequired: "Выберите хотя бы одну роль.",
+    studentRequiresGroup: "Для роли «Студент» нужен профиль студента; пригласите пользователя в группу.",
+    userDeleted: "Аккаунт анонимизирован и больше не изменяется.",
+    passwordTooShort: "Пароль должен быть не короче 8 символов.",
+    confirmMismatch: "Email не совпадает.",
+  },
+};
+
+const RESET_RU: ResetPasswordDict = {
+  title: "Новый пароль",
+  lead: "Задайте новый пароль для вашего аккаунта.",
+  newPassword: "Новый пароль",
+  confirmPassword: "Повторите новый пароль",
+  passwordHint: "Не короче 8 символов. Не используйте пароль, который применяете в других местах.",
+  submit: "Задать пароль",
+  saving: "Сохранение…",
+  success: "Пароль обновлён. Теперь можно войти.",
+  goToLogin: "Перейти ко входу",
+  missingToken: "Ссылка для сброса неполная. Попросите администратора создать новую.",
+  errors: {
+    invalidToken: "Ссылка недействительна, истекла или уже использована.",
+    passwordTooShort: "Пароль должен быть не короче 8 символов.",
+    mismatch: "Пароли не совпадают.",
+    tooMany: "Слишком много попыток. Попробуйте позже.",
+    generic: "Не удалось задать пароль. Попробуйте ещё раз.",
   },
 };
 
@@ -441,10 +777,12 @@ export const ru: Dictionary = {
     createAccount: "Создать аккаунт",
     haveAccount: "Уже есть аккаунт?",
     loading: "Загрузка…",
+    accountDisabled: "Аккаунт отключён. Обратитесь к администратору.",
   },
   account: {
     title: "Аккаунт",
     lead: "Вы вошли как {email}.",
+    forcedNotice: "Администратор требует задать новый пароль, прежде чем продолжить.",
     changePasswordTitle: "Смена пароля",
     currentPassword: "Текущий пароль",
     newPassword: "Новый пароль",
@@ -522,8 +860,12 @@ export const ru: Dictionary = {
       overviewDesc: "Статус и быстрые ссылки",
       groups: "Группы",
       groupsDesc: "Создание и просмотр групп",
+      users: "Пользователи",
+      usersDesc: "Роли, доступ и пароли",
     },
   },
+  adminUsers: ADMIN_USERS_RU,
+  resetPassword: RESET_RU,
 };
 
 const dictionaries: Record<Locale, Dictionary> = { en, ru };

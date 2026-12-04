@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useI18n } from "@/components/I18nProvider";
 
 const FIELD =
@@ -8,7 +9,9 @@ const FIELD =
 
 export default function AccountPage() {
   const { t } = useI18n();
+  const router = useRouter();
   const [email, setEmail] = useState("");
+  const [forced, setForced] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -19,7 +22,10 @@ export default function AccountPage() {
   useEffect(() => {
     fetch("/api/auth/me")
       .then((r) => r.json())
-      .then((d) => setEmail(d.user?.email ?? ""))
+      .then((d) => {
+        setEmail(d.user?.email ?? "");
+        setForced(Boolean(d.user?.mustChangePassword));
+      })
       .catch(() => setEmail(""));
   }, []);
 
@@ -56,6 +62,10 @@ export default function AccountPage() {
       setNewPassword("");
       setConfirmPassword("");
       setDone(true);
+      if (forced && typeof data.redirect === "string") {
+        router.replace(data.redirect);
+        router.refresh();
+      }
     } catch {
       setError(errors.generic);
     } finally {
@@ -74,6 +84,14 @@ export default function AccountPage() {
       {email && (
         <p className="mt-3 text-[var(--muted)]">
           {t.account.lead.replace("{email}", email)}
+        </p>
+      )}
+      {forced && (
+        <p
+          className="mt-4 border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 text-sm"
+          role="status"
+        >
+          {t.account.forcedNotice}
         </p>
       )}
       <h2 className="mt-8 text-lg font-semibold">

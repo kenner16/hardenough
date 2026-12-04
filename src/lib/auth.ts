@@ -13,6 +13,8 @@ export type SessionUser = {
   roles: Role[];
   activeRole: Role;
   studentId: string | null;
+  mustChangePassword: boolean;
+  sessionVersion: number;
 };
 
 function secretKey() {
@@ -26,6 +28,8 @@ export async function createSessionToken(user: SessionUser): Promise<string> {
     roles: user.roles,
     activeRole: user.activeRole,
     studentId: user.studentId,
+    mcp: user.mustChangePassword,
+    sv: user.sessionVersion,
   })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(user.userId)
@@ -55,17 +59,50 @@ export async function verifySessionToken(
       activeRole,
       studentId:
         typeof payload.studentId === "string" ? payload.studentId : null,
+      mustChangePassword: payload.mcp === true,
+      sessionVersion: typeof payload.sv === "number" ? payload.sv : 0,
     };
   } catch {
     return null;
   }
 }
 
+/**
+ * Verifies the cookie, then re-checks the user in the database so that
+ * disabled/anonymized accounts, role changes and password resets take effect
+ * immediately instead of when the 7-day JWT expires.
+ */
 export async function getSession(): Promise<SessionUser | null> {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (!token) return null;
-  return verifySessionToken(token);
+  const claims = await verifySessionToken(token);
+  if (!claims) return null;
+  const user = await prisma.user.findUnique({
+    where: { id: claims.userId },
+    include: { roles: true },
+  });
+  if (
+    !user ||
+    user.disabledAt ||
+    user.deletedAt ||
+    user.sessionVersion !== claims.sessionVersion ||
+    user.mustChangePassword !== claims.mustChangePassword
+  ) {
+    return null;
+  }
+  const roles = user.roles.map((r) => r.role);
+  if (roles.length === 0) return null;
+  return {
+    userId: user.id,
+    email: user.email,
+    name: user.name,
+    roles,
+    activeRole: roles.includes(claims.activeRole) ? claims.activeRole : roles[0],
+    studentId: user.studentId,
+    mustChangePassword: user.mustChangePassword,
+    sessionVersion: user.sessionVersion,
+  };
 }
 
 export async function setSessionCookie(token: string) {
@@ -92,7 +129,9 @@ export async function buildSessionForUser(
     where: { id: userId },
     include: { roles: true },
   });
-  if (!user || user.roles.length === 0) return null;
+  if (!user || user.disabledAt || user.deletedAt || user.roles.length === 0) {
+    return null;
+  }
   const roles = user.roles.map((r) => r.role);
   const activeRole =
     preferredRole && roles.includes(preferredRole) ? preferredRole : roles[0];
@@ -103,6 +142,8 @@ export async function buildSessionForUser(
     roles,
     activeRole,
     studentId: user.studentId,
+    mustChangePassword: user.mustChangePassword,
+    sessionVersion: user.sessionVersion,
   };
 }
 
